@@ -1,0 +1,152 @@
+/* * ==================================================================================
+ * ROFI Jet Black Minimalist Theme (Everforest Highlight)
+ * ==================================================================================
+ * Author: Gemini
+ * Font: IosevkaTerm Nerd Font
+ *
+ * To use this theme:
+ * 1. Save this content as `config.rasi` in your Rofi directory (e.g., `~/.config/rofi/config.rasi`).
+ * 2. Make sure you have the "IosevkaTerm Nerd Font" installed on your system.
+ * 3. Run rofi with: `rofi -show drun`
+ * ==================================================================================
+ */
+
+configuration {
+    /* The modi (modes) to display. 'drun' is for applications. */
+    modi:                   "drun";
+    
+    /* Font settings */
+    font:                   "IosevkaTerm Nerd Font 10";
+
+    /* Show icons for the applications */
+    show-icons:             false;
+    icon-theme:             "Papirus"; /* Change to your preferred icon theme */
+    
+    /* Display format for drun mode (just the application name) */
+    drun-display-format:    "{name}";
+
+    /* Disable history to always show most used apps on launch */
+    disable-history:        false;
+    sort:                   true;
+    sorting-method:         "fzf"; /* fuzzy finder sorting */
+}
+
+/* Global settings for all widgets */
+* {
+    /* Colors */
+    background:             #000000; /* Pure jet black background */
+    background-alt:         #000000; /* Also black for a flat look */
+    foreground:             #e0e0e0; /* A crisp white/light-grey for text */
+    selected:               #FFFFFF; /* Bright white for highlighting */
+    border-color:           #222222; /* A very dark grey for the border line */
+    
+    /* Global transparency */
+    background-color:       transparent;
+    
+    /* Text color inherits from foreground */
+    text-color:             inherit;
+}
+
+/* Main window container */
+window {
+    background-color:       @background;
+    border:                 1px;
+    border-color:           @border-color;
+    border-radius:          8px;
+    padding:                16px;
+    width:                  400px; /* Adjust width as needed */
+}
+
+/* The main box holding the input bar and list view */
+mainbox {
+    border:                 0;
+    padding:                0;
+    children:               [ inputbar, listview ];
+    orientation:            vertical;
+}
+
+/* The search bar at the top */
+inputbar {
+    border:                 0 0 1px 0; /* Creates the line under the search bar */
+    border-color:           @border-color;
+    padding:                8px 0px;
+    margin:                 0px 0px 8px 0px; /* Space between search bar and list */
+    /* We've removed the 'prompt' child to hide the "drun >" text */
+    children:               [ entry ];
+}
+
+entry {
+    placeholder:            "Search...";
+    placeholder-color:      @foreground;
+    blink:                  true;
+    padding:                0 8px; /* Added some padding for better alignment */
+}
+
+/* The list of applications */
+listview {
+    /* Display 3 lines (items) as requested */
+    lines:                  3; 
+    columns:                1;
+    fixed-height:           true; /* Ensures the window size doesn't change */
+    
+    border:                 0;
+    padding:                4px 0px 0px 0px;
+    spacing:                4px; /* Space between items */
+    scrollbar:              false;
+}
+
+/* Individual element (row) in the list */
+element {
+    border:                 0;
+    border-radius:          4px;
+    padding:                8px;
+    orientation:            horizontal;
+}
+
+/* Handle alternating row colors */
+element.normal.normal {
+    background-color:       transparent;
+    text-color:             @foreground;
+}
+
+element.normal.urgent {
+    background-color:       transparent;
+    text-color:             @foreground;
+}
+
+element.normal.active {
+    background-color:       transparent;
+    text-color:             @foreground;
+}
+
+element.alternate.normal {
+    background-color:       transparent;
+    text-color:             @foreground;
+}
+
+/* Styling for the selected row */
+element.selected.normal {
+    background-color:       @selected;
+    text-color:             @background;
+}
+
+element.selected.urgent {
+    background-color:       @selected;
+    text-color:             @background;
+}
+
+element.selected.active {
+    background-color:       @selected;
+    text-color:             @background;
+}
+
+/* Icon of an element */
+element-icon {
+    size:                   1.2em;
+    padding:                0 10px 0 0;
+}
+
+/* Text of an element */
+element-text {
+    vertical-align:         0.5;
+}
